@@ -31,3 +31,6 @@ nav a{margin-left:20px;color:var(--mut);text-decoration:none;font-weight:600}nav
 .nav2{display:flex;gap:12px}.nav2 .btn{flex:1;padding:16px;font-size:18px}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 @media(max-width:560px){.top{flex-direction:column;gap:6px}nav a{margin:0 8px}.hero h1{font-size:26px}}
+
+[hidden]{display:none!important}
+.cook .count{background:none;color:var(--mut);padding:0;border-radius:0;font-size:15px;margin:8px 0}
