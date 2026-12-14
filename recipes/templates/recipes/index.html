@@ -1,0 +1,26 @@
+{% extends "recipes/base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Қолыңдағы өнімнен — <em>рецепт</em></h1>
+  <p>Тоңазытқыштағыны үтірмен жаз, Gemini бір рецепт ұсынады.</p>
+  <form method="post" class="ask">{% csrf_token %}
+    <textarea name="products" rows="3" placeholder="мысалы: жұмыртқа, қызанақ, ірімшік">{{ raw }}</textarea>
+    <div class="row">
+      <button class="btn">✨ Рецепт жасау</button>
+      <a class="ghost" href="{% url 'index' %}?from=picked">Таңдалған өнімдерді қою</a>
+    </div>
+  </form>
+</section>
+{% if recipe %}
+<article class="card recipe">
+  <h2>{{ recipe.title }}</h2>
+  <p class="meta">⏱ {{ recipe.minutes }} мин</p>
+  <h3>Өнімдер</h3>
+  <ul class="chips">{% for i in recipe.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
+  <h3>Дайындау</h3>
+  <ol>{% for s in recipe.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  <p class="tip">💡 {{ recipe.tip }}</p>
+  <form method="post" action="{% url 'save' %}">{% csrf_token %}<button class="btn solid">💾 Сақтау</button></form>
+</article>
+{% endif %}
+{% endblock %}

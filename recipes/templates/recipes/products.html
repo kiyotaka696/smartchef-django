@@ -1,0 +1,25 @@
+{% extends "recipes/base.html" %}
+{% block title %}Өнімдер · SmartChef{% endblock %}
+{% block content %}
+<h1 class="page">Өнімдер анықтамалығы</h1>
+<form method="get" class="search"><input name="q" value="{{ q }}" placeholder="🔍 Өнім іздеу..."><button class="btn">Іздеу</button></form>
+{% if picked %}
+<div class="card basket"><b>Таңдалған:</b>
+  {% for p in picked %}<span class="chip on">{{ p }}</span>{% endfor %}
+  <a class="btn solid" href="{% url 'index' %}?from=picked">Рецепт жасау →</a>
+  <form method="post" action="{% url 'clear_picked' %}" class="inline">{% csrf_token %}<button class="ghostbtn btn">Тазалау</button></form>
+</div>
+{% endif %}
+{% for c, items in groups %}
+<section class="cat"><h2>{{ c.emoji }} {{ c.name }}</h2>
+  <div class="grid">
+  {% for p in items %}
+    <form method="post" action="{% url 'toggle' %}">{% csrf_token %}
+      <input type="hidden" name="name" value="{{ p.name }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="chip{% if p.name in picked %} on{% endif %}">{{ p.name }}</button>
+    </form>
+  {% endfor %}
+  </div>
+</section>
+{% empty %}<div class="card empty">«{{ q }}» бойынша ештеңе табылмады.</div>{% endfor %}
+{% endblock %}

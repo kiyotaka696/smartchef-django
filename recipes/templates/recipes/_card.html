@@ -1,0 +1,9 @@
+<article class="card recipe">
+  <h2>{{ r.title }}</h2>
+  <p class="meta">⏱ {{ r.minutes }} мин</p>
+  <h3>Өнімдер</h3>
+  <ul class="chips">{% for i in r.ingredient_list %}<li>{{ i }}</li>{% endfor %}</ul>
+  <h3>Дайындау</h3>
+  <ol>{% for s in r.step_list %}<li>{{ s }}</li>{% endfor %}</ol>
+  {% if r.tip %}<p class="tip">💡 {{ r.tip }}</p>{% endif %}
+</article>

@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SmartChef{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'recipes/style.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'index' %}"><span class="dot"></span>Smart<b>Chef</b></a>
+  <nav>
+    <a href="{% url 'index' %}">Рецепт жасау</a>
+    <a href="{% url 'products' %}">Өнімдер{% if request.session.picked %} <i class="pill">{{ request.session.picked|length }}</i>{% endif %}</a>
+    <a href="{% url 'saved' %}">Менің рецепттерім</a>
+  </nav>
+</header>
+<main class="wrap">
+  {% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">SmartChef · Django + SQLite + Gemini</footer>
+</body>
+</html>

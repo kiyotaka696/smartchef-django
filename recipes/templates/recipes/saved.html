@@ -1,0 +1,18 @@
+{% extends "recipes/base.html" %}
+{% block title %}Менің рецепттерім · SmartChef{% endblock %}
+{% block content %}
+<h1 class="page">Менің рецепттерім <span class="count">{{ recipes|length }}</span></h1>
+{% for r in recipes %}
+  {% include "recipes/_card.html" %}
+  <div class="actions">
+    <a class="btn solid" href="{% url 'cook' r.pk %}">👩‍🍳 Пісіру режимі</a>
+    <form method="post" action="{% url 'modify' r.pk %}" class="inline">{% csrf_token %}
+      <input name="wish" placeholder="Мысалы: аз майлы ет, 2 есе аз тұз">
+      <button class="btn">Бірге өзгертейік</button>
+    </form>
+    {% if r.previous %}<form method="post" action="{% url 'undo' r.pk %}">{% csrf_token %}<button class="btn ghostbtn">↩ Қайтару</button></form>{% endif %}
+  </div>
+{% empty %}
+  <div class="card empty">Әзірге рецепт жоқ. <a href="{% url 'index' %}">Біріншісін жасап көр →</a></div>
+{% endfor %}
+{% endblock %}

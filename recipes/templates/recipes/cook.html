@@ -1,0 +1,25 @@
+{% extends "recipes/base.html" %}
+{% block title %}{{ r.title }} · Пісіру{% endblock %}
+{% block content %}
+<div class="cook" id="cook" data-total="{{ r.step_list|length }}">
+  <a class="ghost" href="{% url 'saved' %}">← Рецепттерге</a>
+  <h1>{{ r.title }}</h1>
+  <div class="bar"><span id="bar"></span></div>
+  <p class="count" id="count"></p>
+  <div id="steps">{% for s in r.step_list %}<section class="step" hidden>{{ s }}</section>{% endfor %}</div>
+  <div class="nav2"><button class="btn" id="prev">‹ Артқа</button><button class="btn solid" id="next">Келесі ›</button></div>
+</div>
+<script>
+(function(){
+  var steps=document.querySelectorAll('.step'),i=0,n=steps.length;
+  function show(){steps.forEach(function(s,k){s.hidden=k!==i});
+    document.getElementById('bar').style.width=((i+1)/n*100)+'%';
+    document.getElementById('count').textContent='Қадам '+(i+1)+' / '+n;
+    document.getElementById('prev').disabled=i===0;
+    document.getElementById('next').textContent=i===n-1?'Дайын! 🎉':'Келесі ›';}
+  document.getElementById('prev').onclick=function(){if(i>0){i--;show()}};
+  document.getElementById('next').onclick=function(){if(i<n-1){i++;show()}};
+  show();
+})();
+</script>
+{% endblock %}
