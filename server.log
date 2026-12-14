@@ -1,0 +1,13 @@
+[14/Dec/2026 19:48:15] "HEAD /products/ HTTP/1.1" 200 0
+[14/Dec/2026 19:48:15] "GET /products/ HTTP/1.1" 200 15750
+[14/Dec/2026 19:48:18] "GET /products/ HTTP/1.1" 200 15750
+[14/Dec/2026 19:48:26] "GET /products/?q=%D1%96%D1%80%D1%96 HTTP/1.1" 200 1921
+[14/Dec/2026 19:48:27] "POST /products/toggle/ HTTP/1.1" 302 0
+[14/Dec/2026 19:48:27] "GET /products/?q=%D1%96%D1%80%D1%96 HTTP/1.1" 200 1875
+[14/Dec/2026 19:48:33] "GET / HTTP/1.1" 200 1315
+[14/Dec/2026 19:48:33] "POST / HTTP/1.1" 200 1392
+[14/Dec/2026 19:48:42] "GET /?from=picked HTTP/1.1" 200 1382
+[14/Dec/2026 19:49:13] "POST /?from=picked HTTP/1.1" 200 2701
+[14/Dec/2026 19:49:13] "GET /static/recipes/style.css HTTP/1.1" 304 0
+[14/Dec/2026 19:49:20] "POST /save/ HTTP/1.1" 302 0
+[14/Dec/2026 19:49:20] "GET /saved/ HTTP/1.1" 200 4013
